@@ -1,0 +1,23 @@
+[
+  {
+    "id": "jarvis-ai-demo",
+    "name": "J.A.R.V.I.S. (Demo)",
+    "description": "Pre-indexed neural core for demo analysis.",
+    "createdAt": "2026-03-24T10:15:46.032Z",
+    "filesCount": 0
+  },
+  {
+    "id": "ai-chatbot-1774347694870",
+    "name": "ai_chatbot",
+    "description": "Imported from https://github.com/swastikk005/AI_chatbot.git",
+    "createdAt": "2026-03-24T10:21:34.870Z",
+    "filesCount": 49
+  },
+  {
+    "id": "ai-chatbot-1774347976655",
+    "name": "AI Chatbot",
+    "description": "Imported from https://github.com/swastikk005/AI_chatbot.git",
+    "createdAt": "2026-03-24T10:26:16.655Z",
+    "filesCount": 49
+  }
+]
