@@ -63,6 +63,11 @@ export async function generateEmbedding(text: string) {
 export async function indexDocument(content: string, filePath: string, projectId: string) {
     const chunks = chunkText(content, filePath);
 
+    if (!supabase) {
+        console.error("Supabase client not initialized. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.");
+        throw new Error("Vector storage (Supabase) is not configured.");
+    }
+
     for (const chunk of chunks) {
         const embedding = await generateEmbedding(chunk.content);
 
@@ -86,6 +91,11 @@ export async function indexDocument(content: string, filePath: string, projectId
  */
 export async function retrieveContext(query: string, projectId: string, limit = 5) {
     const queryEmbedding = await generateEmbedding(query);
+
+    if (!supabase) {
+        console.error("Supabase client not initialized.");
+        return [];
+    }
 
     // Call Supabase RPC function for vector similarity search
     const { data, error } = await supabase.rpc("match_documents", {
